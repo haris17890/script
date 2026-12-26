@@ -143,7 +143,6 @@ function Kavo.CreateLib(kavName, themeList)
         end
     end
 
-    -- Fallbacks
     themeList.SchemeColor = themeList.SchemeColor or Color3.fromRGB(74, 99, 135)
     themeList.Background = themeList.Background or Color3.fromRGB(36, 37, 43)
     themeList.Header = themeList.Header or Color3.fromRGB(28, 29, 34)
@@ -518,7 +517,7 @@ function Kavo.CreateLib(kavName, themeList)
                 buttonElement.Text = ""
                 buttonElement.TextColor3 = Color3.fromRGB(0, 0, 0)
                 buttonElement.TextSize = 14.000
-                buttonElement.Active = true -- Mobile Fix
+                buttonElement.Active = true
 
                 UICorner.CornerRadius = UDim.new(0, 4)
                 UICorner.Parent = buttonElement
@@ -708,7 +707,7 @@ function Kavo.CreateLib(kavName, themeList)
                 textboxElement.Text = ""
                 textboxElement.TextColor3 = Color3.fromRGB(0, 0, 0)
                 textboxElement.TextSize = 14.000
-                textboxElement.Active = true -- Mobile Fix
+                textboxElement.Active = true
 
                 UICorner.CornerRadius = UDim.new(0, 4)
                 UICorner.Parent = textboxElement
@@ -897,7 +896,7 @@ function Kavo.CreateLib(kavName, themeList)
                 toggleElement.Text = ""
                 toggleElement.TextColor3 = Color3.fromRGB(0, 0, 0)
                 toggleElement.TextSize = 14.000
-                toggleElement.Active = true -- Mobile Fix
+                toggleElement.Active = true
 
                 UICorner.CornerRadius = UDim.new(0, 4)
                 UICorner.Parent = toggleElement
@@ -1125,7 +1124,7 @@ function Kavo.CreateLib(kavName, themeList)
                 sliderElement.Text = ""
                 sliderElement.TextColor3 = Color3.fromRGB(0, 0, 0)
                 sliderElement.TextSize = 14.000
-                sliderElement.Active = true -- Mobile Fix
+                sliderElement.Active = true
 
                 UICorner.CornerRadius = UDim.new(0, 4)
                 UICorner.Parent = sliderElement
@@ -1166,7 +1165,7 @@ function Kavo.CreateLib(kavName, themeList)
                 sliderBtn.Text = ""
                 sliderBtn.TextColor3 = Color3.fromRGB(0, 0, 0)
                 sliderBtn.TextSize = 14.000
-                sliderBtn.Active = true -- Mobile Fix
+                sliderBtn.Active = true
 
                 UICorner_2.Parent = sliderBtn
 
@@ -1205,7 +1204,7 @@ function Kavo.CreateLib(kavName, themeList)
                 val.Text = minvalue
                 val.TextColor3 = themeList.TextColor
                 val.TextSize = 14.000
-                val.TextTransparency = 0 -- FIXED: Always visible
+                val.TextTransparency = 0
                 val.TextXAlignment = Enum.TextXAlignment.Right
 
                 local moreInfo = Instance.new("TextLabel")
@@ -1282,7 +1281,6 @@ function Kavo.CreateLib(kavName, themeList)
                     end
                 end
 
-                -- Handle Input Began (Click or Touch Start)
                 sliderBtn.InputBegan:Connect(function(input)
                     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
                         if not focusing then
@@ -1298,7 +1296,6 @@ function Kavo.CreateLib(kavName, themeList)
                     end
                 end)
 
-                -- Handle Input Changed (Dragging)
                 uis.InputChanged:Connect(function(input)
                     if draggingSlider then
                         if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
@@ -1307,7 +1304,6 @@ function Kavo.CreateLib(kavName, themeList)
                     end
                 end)
 
-                -- Handle Input Ended (Release)
                 uis.InputEnded:Connect(function(input)
                     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
                         if draggingSlider then
@@ -1384,7 +1380,7 @@ function Kavo.CreateLib(kavName, themeList)
                 dropOpen.TextColor3 = Color3.fromRGB(0, 0, 0)
                 dropOpen.TextSize = 14.000
                 dropOpen.ClipsDescendants = true
-                dropOpen.Active = true -- Mobile Fix
+                dropOpen.Active = true
 
                 local function toggleDropdown()
                     if not focusing then
@@ -1582,7 +1578,7 @@ function Kavo.CreateLib(kavName, themeList)
                     optionSelect.TextSize = 14.000
                     optionSelect.TextXAlignment = Enum.TextXAlignment.Left
                     optionSelect.ClipsDescendants = true
-                    optionSelect.Active = true -- Mobile Fix
+                    optionSelect.Active = true
 
                     optionSelect.InputBegan:Connect(function(input)
                         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -1689,7 +1685,7 @@ function Kavo.CreateLib(kavName, themeList)
                         optionSelect.TextSize = 14.000
                         optionSelect.TextXAlignment = Enum.TextXAlignment.Left
                         optionSelect.ClipsDescendants = true
-                        optionSelect.Active = true -- Mobile Fix
+                        optionSelect.Active = true
 
                         UICorner_2.CornerRadius = UDim.new(0, 4)
                         UICorner_2.Parent = optionSelect
@@ -1779,6 +1775,269 @@ function Kavo.CreateLib(kavName, themeList)
                 return DropFunction
             end
 
+            -- // NEW MULTI-DROPDOWN FEATURE // --
+            function Elements:NewMultiDropdown(dropname, dropinf, list, callback)
+                local DropFunction = {}
+                dropname = dropname or "MultiDropdown"
+                list = list or {}
+                dropinf = dropinf or "MultiDropdown info"
+                callback = callback or function() end
+                
+                local opened = false
+                local selectedItems = {}
+                
+                local dropFrame = Instance.new("Frame")
+                local dropOpen = Instance.new("TextButton")
+                local listImg = Instance.new("ImageLabel")
+                local itemTextbox = Instance.new("TextLabel")
+                local viewInfo = Instance.new("ImageButton")
+                local UICorner = Instance.new("UICorner")
+                local UIListLayout = Instance.new("UIListLayout")
+                
+                dropFrame.Name = "dropFrame"
+                dropFrame.Parent = sectionInners
+                dropFrame.BackgroundColor3 = themeList.Background
+                dropFrame.BorderSizePixel = 0
+                dropFrame.Size = UDim2.new(0, 352, 0, 33)
+                dropFrame.ClipsDescendants = true
+                
+                dropOpen.Name = "dropOpen"
+                dropOpen.Parent = dropFrame
+                dropOpen.BackgroundColor3 = themeList.ElementColor
+                dropOpen.Size = UDim2.new(0, 352, 0, 33)
+                dropOpen.AutoButtonColor = false
+                dropOpen.Font = Enum.Font.SourceSans
+                dropOpen.Text = ""
+                dropOpen.TextColor3 = Color3.fromRGB(0, 0, 0)
+                dropOpen.TextSize = 14.000
+                dropOpen.ClipsDescendants = true
+                dropOpen.Active = true
+                
+                listImg.Name = "listImg"
+                listImg.Parent = dropOpen
+                listImg.BackgroundTransparency = 1.000
+                listImg.Position = UDim2.new(0.02, 0, 0.18, 0)
+                listImg.Size = UDim2.new(0, 21, 0, 21)
+                listImg.Image = "rbxassetid://3926305904"
+                listImg.ImageColor3 = themeList.SchemeColor
+                listImg.ImageRectOffset = Vector2.new(644, 364)
+                listImg.ImageRectSize = Vector2.new(36, 36)
+                
+                itemTextbox.Name = "itemTextbox"
+                itemTextbox.Parent = dropOpen
+                itemTextbox.BackgroundTransparency = 1.000
+                itemTextbox.Position = UDim2.new(0.097, 0, 0.273, 0)
+                itemTextbox.Size = UDim2.new(0, 200, 0, 14)
+                itemTextbox.Font = Enum.Font.GothamSemibold
+                itemTextbox.Text = dropname
+                itemTextbox.RichText = true
+                itemTextbox.TextColor3 = themeList.TextColor
+                itemTextbox.TextSize = 14.000
+                itemTextbox.TextXAlignment = Enum.TextXAlignment.Left
+                
+                viewInfo.Name = "viewInfo"
+                viewInfo.Parent = dropOpen
+                viewInfo.BackgroundTransparency = 1.000
+                viewInfo.LayoutOrder = 9
+                viewInfo.Position = UDim2.new(0.93, 0, 0.152, 0)
+                viewInfo.Size = UDim2.new(0, 23, 0, 23)
+                viewInfo.ZIndex = 2
+                viewInfo.Image = "rbxassetid://3926305904"
+                viewInfo.ImageColor3 = themeList.SchemeColor
+                viewInfo.ImageRectOffset = Vector2.new(764, 764)
+                viewInfo.ImageRectSize = Vector2.new(36, 36)
+                
+                UICorner.CornerRadius = UDim.new(0, 4)
+                UICorner.Parent = dropOpen
+                
+                UIListLayout.Parent = dropFrame
+                UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+                UIListLayout.Padding = UDim.new(0, 3)
+                
+                local function updateText()
+                    if #selectedItems == 0 then
+                        itemTextbox.Text = dropname
+                    elseif #selectedItems == 1 then
+                        itemTextbox.Text = selectedItems[1]
+                    else
+                        itemTextbox.Text = #selectedItems .. " selected"
+                    end
+                end
+                
+                dropOpen.InputBegan:Connect(function(input)
+                    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                        if not focusing then
+                            if opened then
+                                opened = false
+                                dropFrame:TweenSize(UDim2.new(0, 352, 0, 33), "InOut", "Linear", 0.08)
+                                task.wait(0.1)
+                                updateSectionFrame()
+                                UpdateSize()
+                            else
+                                opened = true
+                                dropFrame:TweenSize(UDim2.new(0, 352, 0, UIListLayout.AbsoluteContentSize.Y), "InOut", "Linear", 0.08, true)
+                                task.wait(0.1)
+                                updateSectionFrame()
+                                UpdateSize()
+                            end
+                        else
+                            for i,v in next, infoContainer:GetChildren() do
+                                Utility:TweenObject(v, {Position = UDim2.new(0,0,2,0)}, 0.2)
+                                focusing = false
+                            end
+                            Utility:TweenObject(blurFrame, {BackgroundTransparency = 1}, 0.2)
+                        end
+                    end
+                end)
+                
+                for i, v in next, list do
+                    local optionSelect = Instance.new("TextButton")
+                    local UICorner_2 = Instance.new("UICorner")
+                    local checkImg = Instance.new("ImageLabel")
+                    
+                    optionSelect.Name = "optionSelect"
+                    optionSelect.Parent = dropFrame
+                    optionSelect.BackgroundColor3 = themeList.ElementColor
+                    optionSelect.Size = UDim2.new(0, 352, 0, 33)
+                    optionSelect.AutoButtonColor = false
+                    optionSelect.Font = Enum.Font.GothamSemibold
+                    optionSelect.Text = "  " .. v
+                    optionSelect.TextColor3 = themeList.TextColor
+                    optionSelect.TextSize = 14.000
+                    optionSelect.TextXAlignment = Enum.TextXAlignment.Left
+                    optionSelect.ClipsDescendants = true
+                    optionSelect.Active = true
+                    
+                    checkImg.Name = "checkImg"
+                    checkImg.Parent = optionSelect
+                    checkImg.BackgroundTransparency = 1.000
+                    checkImg.Position = UDim2.new(0.93, 0, 0.18, 0)
+                    checkImg.Size = UDim2.new(0, 21, 0, 21)
+                    checkImg.Image = "rbxassetid://3926309567"
+                    checkImg.ImageColor3 = themeList.SchemeColor
+                    checkImg.ImageRectOffset = Vector2.new(784, 420)
+                    checkImg.ImageRectSize = Vector2.new(48, 48)
+                    checkImg.ImageTransparency = 1.000
+                    
+                    UICorner_2.CornerRadius = UDim.new(0, 4)
+                    UICorner_2.Parent = optionSelect
+                    
+                    optionSelect.InputBegan:Connect(function(input)
+                        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                            if not focusing then
+                                local found = false
+                                for idx, val in ipairs(selectedItems) do
+                                    if val == v then
+                                        table.remove(selectedItems, idx)
+                                        found = true
+                                        checkImg.ImageTransparency = 1.000
+                                        break
+                                    end
+                                end
+                                if not found then
+                                    table.insert(selectedItems, v)
+                                    checkImg.ImageTransparency = 0.000
+                                end
+                                
+                                updateText()
+                                callback(selectedItems)
+                            else
+                                for i,v in next, infoContainer:GetChildren() do
+                                    Utility:TweenObject(v, {Position = UDim2.new(0,0,2,0)}, 0.2)
+                                    focusing = false
+                                end
+                                Utility:TweenObject(blurFrame, {BackgroundTransparency = 1}, 0.2)
+                            end
+                        end
+                    end)
+                end
+                
+                updateSectionFrame()
+                UpdateSize()
+                
+                function DropFunction:Refresh(newList)
+                    newList = newList or {}
+                    for i, child in next, dropFrame:GetChildren() do
+                        if child.Name == "optionSelect" then
+                            child:Destroy()
+                        end
+                    end
+                    selectedItems = {}
+                    updateText()
+                    
+                    for i, v in next, newList do
+                        local optionSelect = Instance.new("TextButton")
+                        local UICorner_2 = Instance.new("UICorner")
+                        local checkImg = Instance.new("ImageLabel")
+                        
+                        optionSelect.Name = "optionSelect"
+                        optionSelect.Parent = dropFrame
+                        optionSelect.BackgroundColor3 = themeList.ElementColor
+                        optionSelect.Size = UDim2.new(0, 352, 0, 33)
+                        optionSelect.AutoButtonColor = false
+                        optionSelect.Font = Enum.Font.GothamSemibold
+                        optionSelect.Text = "  " .. v
+                        optionSelect.TextColor3 = themeList.TextColor
+                        optionSelect.TextSize = 14.000
+                        optionSelect.TextXAlignment = Enum.TextXAlignment.Left
+                        optionSelect.ClipsDescendants = true
+                        optionSelect.Active = true
+                        
+                        checkImg.Name = "checkImg"
+                        checkImg.Parent = optionSelect
+                        checkImg.BackgroundTransparency = 1.000
+                        checkImg.Position = UDim2.new(0.93, 0, 0.18, 0)
+                        checkImg.Size = UDim2.new(0, 21, 0, 21)
+                        checkImg.Image = "rbxassetid://3926309567"
+                        checkImg.ImageColor3 = themeList.SchemeColor
+                        checkImg.ImageRectOffset = Vector2.new(784, 420)
+                        checkImg.ImageRectSize = Vector2.new(48, 48)
+                        checkImg.ImageTransparency = 1.000
+                        
+                        UICorner_2.CornerRadius = UDim.new(0, 4)
+                        UICorner_2.Parent = optionSelect
+                        
+                        optionSelect.InputBegan:Connect(function(input)
+                            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                                if not focusing then
+                                    local found = false
+                                    for idx, val in ipairs(selectedItems) do
+                                        if val == v then
+                                            table.remove(selectedItems, idx)
+                                            found = true
+                                            checkImg.ImageTransparency = 1.000
+                                            break
+                                        end
+                                    end
+                                    if not found then
+                                        table.insert(selectedItems, v)
+                                        checkImg.ImageTransparency = 0.000
+                                    end
+                                    
+                                    updateText()
+                                    callback(selectedItems)
+                                else
+                                    for i,v in next, infoContainer:GetChildren() do
+                                        Utility:TweenObject(v, {Position = UDim2.new(0,0,2,0)}, 0.2)
+                                        focusing = false
+                                    end
+                                    Utility:TweenObject(blurFrame, {BackgroundTransparency = 1}, 0.2)
+                                end
+                            end
+                        end)
+                    end
+                    updateSectionFrame()
+                    UpdateSize()
+                    if opened then
+                        dropFrame:TweenSize(UDim2.new(0, 352, 0, UIListLayout.AbsoluteContentSize.Y), "InOut", "Linear", 0.08, true)
+                    else
+                        dropFrame:TweenSize(UDim2.new(0, 352, 0, 33), "InOut", "Linear", 0.08)
+                    end
+                end
+                
+                return DropFunction
+            end
+
             function Elements:NewKeybind(keytext, keyinf, first, callback)
                 keytext = keytext or "KeybindText"
                 keyinf = keyinf or "KebindInfo"
@@ -1814,7 +2073,7 @@ function Kavo.CreateLib(kavName, themeList)
                 keybindElement.Text = ""
                 keybindElement.TextColor3 = Color3.fromRGB(0, 0, 0)
                 keybindElement.TextSize = 14.000
-                keybindElement.Active = true -- Mobile Fix
+                keybindElement.Active = true
 
                 keybindElement.InputBegan:Connect(function(input)
                     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -2012,10 +2271,10 @@ function Kavo.CreateLib(kavName, themeList)
                 local UIListLayout = Instance.new("UIListLayout")
                 local colorInners = Instance.new("Frame")
                 local UICorner_4 = Instance.new("UICorner")
-                local rgbFrame = Instance.new("ImageButton") -- Renamed to avoid conflict
+                local rgbFrame = Instance.new("ImageButton")
                 local UICorner_5 = Instance.new("UICorner")
                 local rbgcircle = Instance.new("ImageLabel")
-                local darkFrame = Instance.new("ImageButton") -- Renamed to avoid conflict
+                local darkFrame = Instance.new("ImageButton")
                 local UICorner_6 = Instance.new("UICorner")
                 local darkcircle = Instance.new("ImageLabel")
                 local toggleDisabled = Instance.new("ImageLabel")
@@ -2047,7 +2306,7 @@ function Kavo.CreateLib(kavName, themeList)
                 colorElement.Text = ""
                 colorElement.TextColor3 = Color3.fromRGB(0, 0, 0)
                 colorElement.TextSize = 14.000
-                colorElement.Active = true -- Mobile Fix
+                colorElement.Active = true
 
                 colorElement.InputBegan:Connect(function(input)
                     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
