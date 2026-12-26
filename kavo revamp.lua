@@ -1,6 +1,3 @@
---// Fixed Kavo Library by Assistant
---// Fixes: Toggle visibility, Mobile Touch Support, Slider Value Always Visible, Bug Fixes
-
 local Kavo = {}
 local tween = game:GetService("TweenService")
 local tweeninfo = TweenInfo.new
@@ -14,7 +11,6 @@ function Kavo:DraggingEnabled(frame, parent)
     local dragging = false
     local dragInput, mousePos, framePos
 
-    -- Support for both Mouse and Touch
     local function startDrag(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
             dragging = true
