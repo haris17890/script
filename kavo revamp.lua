@@ -1096,7 +1096,7 @@ function Kavo.CreateLib(kavName, themeList)
                 return TogFunction
             end
 
-            function Elements:NewSlider(slidInf, slidTip, maxvalue, minvalue, callback)
+                        function Elements:NewSlider(slidInf, slidTip, maxvalue, minvalue, callback)
                 slidInf = slidInf or "Slider"
                 slidTip = slidTip or "Slider tip here"
                 maxvalue = maxvalue or 500
@@ -1228,10 +1228,8 @@ function Kavo.CreateLib(kavName, themeList)
                 updateSectionFrame()
                 UpdateSize()
 
-                local mouse = game:GetService("Players").LocalPlayer:GetMouse();
                 local uis = game:GetService("UserInputService")
                 local btn = sliderElement
-                local infBtn = viewInfo
                 local hovering = false
 
                 btn.MouseEnter:Connect(function()
@@ -1268,12 +1266,10 @@ function Kavo.CreateLib(kavName, themeList)
                 end)()
 
                 local Value
-                local moveconnection
-                local releaseconnection
+                local draggingSlider = false
 
-                local function updateSlider(input)
-                    local position = input.Position
-                    local relativeX = position.X - sliderBtn.AbsolutePosition.X
+                local function updateSliderValue(inputPosition)
+                    local relativeX = inputPosition.X - sliderBtn.AbsolutePosition.X
                     local percent = math.clamp(relativeX / sliderBtn.AbsoluteSize.X, 0, 1)
                     local newValue = math.floor(minvalue + (maxvalue - minvalue) * percent)
                     
@@ -1286,29 +1282,36 @@ function Kavo.CreateLib(kavName, themeList)
                     end
                 end
 
+                -- Handle Input Began (Click or Touch Start)
                 sliderBtn.InputBegan:Connect(function(input)
                     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
                         if not focusing then
-                            updateSlider(input)
-                            
-                            moveconnection = input.Changed:Connect(function()
-                                if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-                                    updateSlider(input)
-                                end
-                            end)
-                            
-                            releaseconnection = uis.InputEnded:Connect(function(inputEnd)
-                                if inputEnd.UserInputType == Enum.UserInputType.MouseButton1 or inputEnd.UserInputType == Enum.UserInputType.Touch then
-                                    moveconnection:Disconnect()
-                                    releaseconnection:Disconnect()
-                                end
-                            end)
+                            draggingSlider = true
+                            updateSliderValue(input.Position)
                         else
                             for i,v in next, infoContainer:GetChildren() do
                                 Utility:TweenObject(v, {Position = UDim2.new(0,0,2,0)}, 0.2)
                                 focusing = false
                             end
                             Utility:TweenObject(blurFrame, {BackgroundTransparency = 1}, 0.2)
+                        end
+                    end
+                end)
+
+                -- Handle Input Changed (Dragging)
+                uis.InputChanged:Connect(function(input)
+                    if draggingSlider then
+                        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+                            updateSliderValue(input.Position)
+                        end
+                    end
+                end)
+
+                -- Handle Input Ended (Release)
+                uis.InputEnded:Connect(function(input)
+                    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                        if draggingSlider then
+                            draggingSlider = false
                         end
                     end
                 end)
