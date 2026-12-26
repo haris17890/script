@@ -1096,7 +1096,7 @@ function Kavo.CreateLib(kavName, themeList)
                 return TogFunction
             end
 
-                        function Elements:NewSlider(slidInf, slidTip, maxvalue, minvalue, callback)
+            function Elements:NewSlider(slidInf, slidTip, maxvalue, minvalue, callback)
                 slidInf = slidInf or "Slider"
                 slidTip = slidTip or "Slider tip here"
                 maxvalue = maxvalue or 500
@@ -2012,10 +2012,10 @@ function Kavo.CreateLib(kavName, themeList)
                 local UIListLayout = Instance.new("UIListLayout")
                 local colorInners = Instance.new("Frame")
                 local UICorner_4 = Instance.new("UICorner")
-                local rgb = Instance.new("ImageButton")
+                local rgbFrame = Instance.new("ImageButton") -- Renamed to avoid conflict
                 local UICorner_5 = Instance.new("UICorner")
                 local rbgcircle = Instance.new("ImageLabel")
-                local darkness = Instance.new("ImageButton")
+                local darkFrame = Instance.new("ImageButton") -- Renamed to avoid conflict
                 local UICorner_6 = Instance.new("UICorner")
                 local darkcircle = Instance.new("ImageLabel")
                 local toggleDisabled = Instance.new("ImageLabel")
@@ -2197,18 +2197,18 @@ function Kavo.CreateLib(kavName, themeList)
                 UICorner_4.CornerRadius = UDim.new(0, 4)
                 UICorner_4.Parent = colorInners
 
-                rgb.Name = "rgb"
-                rgb.Parent = colorInners
-                rgb.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                rgb.BackgroundTransparency = 1.000
-                rgb.Position = UDim2.new(0.0198863633, 0, 0.0476190485, 0)
-                rgb.Size = UDim2.new(0, 211, 0, 93)
-                rgb.Image = "http://www.roblox.com/asset/?id=6523286724"
+                rgbFrame.Name = "rgb"
+                rgbFrame.Parent = colorInners
+                rgbFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                rgbFrame.BackgroundTransparency = 1.000
+                rgbFrame.Position = UDim2.new(0.0198863633, 0, 0.0476190485, 0)
+                rgbFrame.Size = UDim2.new(0, 211, 0, 93)
+                rgbFrame.Image = "http://www.roblox.com/asset/?id=6523286724"
                 UICorner_5.CornerRadius = UDim.new(0, 4)
-                UICorner_5.Parent = rgb
+                UICorner_5.Parent = rgbFrame
 
                 rbgcircle.Name = "rbgcircle"
-                rbgcircle.Parent = rgb
+                rbgcircle.Parent = rgbFrame
                 rbgcircle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
                 rbgcircle.BackgroundTransparency = 1.000
                 rbgcircle.Size = UDim2.new(0, 14, 0, 14)
@@ -2217,18 +2217,18 @@ function Kavo.CreateLib(kavName, themeList)
                 rbgcircle.ImageRectOffset = Vector2.new(628, 420)
                 rbgcircle.ImageRectSize = Vector2.new(48, 48)
 
-                darkness.Name = "darkness"
-                darkness.Parent = colorInners
-                darkness.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-                darkness.BackgroundTransparency = 1.000
-                darkness.Position = UDim2.new(0.636363626, 0, 0.0476190485, 0)
-                darkness.Size = UDim2.new(0, 18, 0, 93)
-                darkness.Image = "http://www.roblox.com/asset/?id=6523291212"
+                darkFrame.Name = "darkness"
+                darkFrame.Parent = colorInners
+                darkFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+                darkFrame.BackgroundTransparency = 1.000
+                darkFrame.Position = UDim2.new(0.636363626, 0, 0.0476190485, 0)
+                darkFrame.Size = UDim2.new(0, 18, 0, 93)
+                darkFrame.Image = "http://www.roblox.com/asset/?id=6523291212"
                 UICorner_6.CornerRadius = UDim.new(0, 4)
-                UICorner_6.Parent = darkness
+                UICorner_6.Parent = darkFrame
 
                 darkcircle.Name = "darkcircle"
-                darkcircle.Parent = darkness
+                darkcircle.Parent = darkFrame
                 darkcircle.AnchorPoint = Vector2.new(0.5, 0)
                 darkcircle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
                 darkcircle.BackgroundTransparency = 1.000
@@ -2330,7 +2330,6 @@ function Kavo.CreateLib(kavName, themeList)
                 local rs = game:GetService("RunService")
                 local colorpicker = false
                 local darknesss = false
-                local dark = false
                 local cursor = rbgcircle
                 local cursor2 = darkcircle
                 local color = {1,1,1}
@@ -2348,8 +2347,8 @@ function Kavo.CreateLib(kavName, themeList)
                 local function cp()
                     if colorpicker then
                         local ml = mouseLocation()
-                        local x,y = ml.X - rgb.AbsolutePosition.X,ml.Y - rgb.AbsolutePosition.Y
-                        local maxX,maxY = rgb.AbsoluteSize.X,rgb.AbsoluteSize.Y
+                        local x,y = ml.X - rgbFrame.AbsolutePosition.X,ml.Y - rgbFrame.AbsolutePosition.Y
+                        local maxX,maxY = rgbFrame.AbsoluteSize.X,rgbFrame.AbsoluteSize.Y
                         if x<0 then x=0 end
                         if x>maxX then x=maxX end
                         if y<0 then y=0 end
@@ -2366,8 +2365,8 @@ function Kavo.CreateLib(kavName, themeList)
                     end
                     if darknesss then
                         local ml = mouseLocation()
-                        local y = ml.Y - dark.AbsolutePosition.Y
-                        local maxY = dark.AbsoluteSize.Y
+                        local y = ml.Y - darkFrame.AbsolutePosition.Y
+                        local maxY = darkFrame.AbsoluteSize.Y
                         if y<0 then y=0 end
                         if y>maxY then y=maxY end
                         y = y/maxY
@@ -2423,12 +2422,12 @@ function Kavo.CreateLib(kavName, themeList)
                 onrainbow.MouseButton1Click:Connect(togglerainbow)
 
                 mouse.Move:connect(cp)
-                rgb.InputBegan:Connect(function(input)
+                rgbFrame.InputBegan:Connect(function(input)
                     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
                         colorpicker=true 
                     end
                 end)
-                dark.InputBegan:Connect(function(input)
+                darkFrame.InputBegan:Connect(function(input)
                     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
                         darknesss=true 
                     end
